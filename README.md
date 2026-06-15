@@ -26,10 +26,10 @@ num_samples = 100
 num_folds= 5
 split_ratio = 4
 
-fold_indices = uniform_loop(0, num_samples-1, num_folds, split_ratio
+fold_indices = uniform_loop(0, num_samples-1, num_folds, split_ratio)
 
 for trn, tst in fold_indices:
-    print(trn, tst)
+    print("train: ", trn, "test: ", tst)
 ```
 Expected result:
 ```sh
@@ -50,7 +50,7 @@ split_ratio_outer = 4
 num_folds_inner = 2
 split_ratio_inner = 1
 
-fold_indices = get_fold_indices(num_samples, num_folds_outer, split_ratio_outer,
+fold_indices = ncv.get_fold_indices(num_samples, num_folds_outer, split_ratio_outer,
                                              num_folds_inner, split_ratio_inner)
 
 for i in range(num_folds_outer):

@@ -15,12 +15,20 @@ def uniform_loop(start, end, num_folds, split_ratio):
     Returns:
         generator for indices [train_start, train_end], [test_start, test_end]
     """
-    #todo: check parameters:
-    # conditions: start>end, num_folds < num_samples, etc.
-    #if condition:
-    #    raise ValueError("message")
+    if start > end:
+        raise ValueError("start (%d) must not be greater than end (%d)."
+                         % (start, end))
+    if num_folds < 1:
+        raise ValueError("num_folds must be a positive integer, got %r."
+                         % (num_folds,))
+    if split_ratio < 0:
+        raise ValueError("split_ratio must be non-negative, got %r."
+                         % (split_ratio,))
 
     num_samples = end - start + 1
+    if num_folds >= num_samples:
+        raise ValueError("num_folds (%d) must be smaller than the number of "
+                         "samples (%d)." % (num_folds, num_samples))
     test_size = num_samples//(num_folds + split_ratio)
     if test_size == 0:
         test_size = 1
